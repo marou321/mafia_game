@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖤 Gothic Anime: Eternal Shadows 🩸</title>
+    <style>
+        :root {
+            --bg-obsidian: #030206;
+            --goth-crimson: #7f1d1d;
+            --goth-neon-pink: #f43f5e;
+            --anime-purple: #4c1d95;
+            --neon-violet: #d946ef;
+            --card-glass: rgba(10, 6, 14, 0.85);
+            --text-silver: #f1f5f9;
+            --border-glow: rgba(217, 70, 239, 0.25);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-silver);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Continuous Kinetic Energy Layers */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gothic-glow-overlay {
+            position: fixed;
+            top: 50%; left: 50%; width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(217, 70, 239, 0.08) 0%, rgba(127, 29, 29, 0.05) 40%, rgba(0,0,0,0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+            animation: rhythmicPulse 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes rhythmicPulse {
+            0% { transform: translate(-50%, -50%) scale(0.9) rotate(0deg); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.1) rotate(180deg); opacity: 1; }
+        }
+
+        /* Breathing Interactive Interface Frame */
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 0 0 25px 0;
+            border-radius: 28px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(127, 29, 29, 0.2);
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            animation: coreBreathe 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes coreBreathe {
+            0% { transform: translateY(0px); box-shadow: 0 0 40px rgba(0,0,0,0.95), 0 0 15px rgba(127,29,29,0.2); border-color: rgba(217, 70, 239, 0.2); }
+            100% { transform: translateY(-6px); box-shadow: 0 15px 50px rgba(0,0,0,0.98), 0 0 30px rgba(217,70,239,0.35); border-color: rgba(244, 63, 94, 0.4); }
+        }
+
+        .header-banner {
+            width: 100%;
+            height: 195px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: background-image 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 2px solid var(--goth-crimson);
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(3,2,6,0.1), var(--bg-obsidian));
+        }
+
+        .content-padding { padding: 0 24px; }
+
+        /* Elastic Fluid Entrance Animations */
+        .screen { display: none; }
+        .screen.active { display: block; animation: springEntrance 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        @keyframes springEntrance {
+            from { opacity: 0; transform: translateY(35px) scale(0.92) rotate(-1deg); }
+            to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        h1, h2, h3 { 
+            margin-top: 0; 
+            color: #fff; 
+            text-shadow: 0 0 12px rgba(219, 70, 239, 0.5), 0 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+            font-weight: 800;
+        }
+        p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
+        
+        input[type="text"], input[type="number"], select {
+            padding: 12px 16px;
+            border: 1px solid rgba(217, 70, 239, 0.25);
+            border-radius: 12px;
+            background: rgba(5, 4, 8, 0.95);
+            color: #fff;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--goth-neon-pink);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+            transform: scale(1.01);
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--goth-crimson), #ef4444);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(127, 29, 29, 0.4);
+        }
+
+        button:hover { 
+            background: linear-gradient(135deg, #b91c1c, var(--goth-neon-pink)); 
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 22px rgba(244, 63, 94, 0.55);
+        }
+        button:active { transform: translateY(-1px) scale(0.99); }
+
+        .audio-control-bar {
+            position: absolute;
+            top: 15px; right: 15px;
+            z-index: 100;
+        }
+        .btn-mute-toggle {
+            background: rgba(3, 2, 6, 0.88);
+            border: 1px solid rgba(217, 70, 239, 0.35);
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 20px;
+            box-shadow: none;
+            color: var(--neon-violet);
+        }
+        .btn-mute-toggle.muted {
+            color: #64748b;
+            border-color: #334155;
+            background: #1e293b;
+        }
+
+        .player-list {
+            list-style: none;
+            padding: 0; margin: 20px 0;
+            text-align: left;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(76, 29, 149, 0.12);
+            border: 1px solid rgba(217, 70, 239, 0.08);
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .player-item:hover {
+            transform: translateX(6px) scale(1.01);
+            background: rgba(76, 29, 149, 0.22);
+            border-color: rgba(244, 63, 94, 0.3);
+        }
+
+        .anime-avatar-meta {
+            font-size: 11px;
+            color: var(--neon-violet);
+            display: block;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        .anime-avatar-quote {
+            font-size: 10px;
+            color: #64748b;
+            display: block;
+            margin-top: 2px;
+            border-left: 2px solid var(--goth-crimson);
+            padding-left: 5px;
+        }
+
+        .btn-delete { 
+            background: rgba(239, 68, 68, 0.15); 
+            color: #f43f5e;
+            padding: 6px 14px; 
+            font-size: 12px;
+            box-shadow: none;
+            border-radius: 8px;
+        }
+        .btn-delete:hover { background: #ef4444; color: white; }
+        
+        .btn-action { 
+            width: 100%; 
+            padding: 15px; 
+            margin-top: 15px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .role-box {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(3, 2, 6, 0.9);
+            border: 1px solid rgba(217, 70, 239, 0.25);
+            border-radius: 16px;
+            min-height: 40px;
+        }
+
+        .dead { text-decoration: line-through; opacity: 0.25; color: #475569 !important; }
+        .status-dead { color: var(--goth-neon-pink); font-weight: bold; font-size: 13px; }
+        .status-muted { color: #f59e0b; font-weight: bold; font-size: 11px; margin-left: 8px; background: rgba(245, 158, 11, 0.15); padding: 3px 7px; border-radius: 6px; }
+
+        .action-box {
+            background: rgba(3, 2, 6, 0.85);
+            padding: 22px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 4px solid var(--goth-crimson);
+            border-top: 1px solid rgba(217, 70, 239, 0.12);
+        }
+        
+        .result-alert {
+            color: var(--neon-violet);
+            font-weight: bold;
+            font-size: 16px;
+            margin: 15px 0;
+            text-shadow: 0 0 10px rgba(217,70,239,0.5);
+        }
+
+        .ai-host-badge {
+            background: linear-gradient(135deg, var(--anime-purple), var(--neon-violet));
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+            box-shadow: 0 0 12px rgba(217, 70, 239, 0.4);
+        }
+
+        .voting-ballot-card {
+            background: rgba(10, 5, 16, 0.95);
+            border: 1px solid rgba(217, 70, 239, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+<div class="gothic-glow-overlay"></div>
+
+<div class="container" id="game-container">
+    <div class="audio-control-bar">
+        <button id="mute-toggle" class="btn-mute-toggle" onclick="toggleAudioMute()">🔊 AI Voice: ON</button>
+    </div>
+
+    <div class="header-banner" id="phase-banner">
+        <div class="header-overlay"></div>
+    </div>
+
+    <div class="content-padding">
+        <div id="setup-screen" class="screen active">
+            <h1>🩸 Shadow Realm Setup</h1>
+            <p>Assemble your agents, seal your fates, and watch for imposters.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                <input type="text" id="player-name" placeholder="Enter Summoner Name..." style="width: 70%;">
+                <button onclick="addPlayer()">Summon</button>
+            </div>
+            
+            <div style="margin: 20px 0; text-align: left; background: rgba(3,2,6,0.7); padding: 15px; border-radius: 12px; border: 1px solid var(--border-glow);">
+                <label for="mafia-count" style="display:block; margin-bottom: 8px; font-weight: bold; font-size: 13px; color: var(--neon-violet);">Total Phantoms / Mafia (Max 3):</label>
+                <input type="number" id="mafia-count" min="1" max="3" value="1" style="width: 100px;">
+            </div>
+
+            <ul id="setup-list" class="player-list"></ul>
+            <button class="btn-action" onclick="startGame()">Initiate Sealing Ritual</button>
+        </div>
+
+        <div id="reveal-screen" class="screen">
+            <h2>🔮 Dark Pact Discovery</h2>
+            <p>Pass the device away from preying eyes to:</p>
+            <h1 id="reveal-player-name" style="color: var(--neon-violet); margin-bottom: 5px;">-</h1>
+            <div id="reveal-character-details" style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;"></div>
+            <div id="role-display" class="role-box">🕵️🔒</div>
+            <button id="btn-reveal-toggle" onclick="toggleRoleDisplay()">Break the Seal</button>
+            <button id="btn-next-player" class="btn-action" onclick="nextPlayerRole()" style="display:none; background: linear-gradient(135deg, var(--anime-purple), var(--neon-violet));">Confirm & Hide</button>
+        </div>
+
+        <div id="gameplay-screen" class="screen">
+            <div><span class="ai-host-badge">🎙️ Overlord Host Engaged</span></div>
+            <h2 id="phase-title">🌃 The Twilight Hour</h2>
+            <p id="phase-instruction">Phantoms execute operations in silence.</p>
+            <hr style="border-color: rgba(217,70,239,0.12); margin: 20px 0;">
+            
+            <div id="night-interaction-container"></div>
+            <div id="day-voting-ballot-box" style="display: none;"></div>
+
+            <div id="gameplay-list" class="player-list"></div>
+            <button class="btn-action" id="btn-phase" onclick="togglePhase()" style="background: #110c1f; border: 1px solid var(--border-glow); display: none;">Descend into Twilight 🌃</button>
+        </div>
+
+        <div id="victory-screen" class="screen">
+            <div style="font-size: 64px; margin-bottom: 10px;" id="victory-icon">🔮</div>
+            <h1 id="victory-title" style="color: var(--neon-violet);">Ritual Complete</h1>
+            <p id="victory-desc">-</p>
+            <hr style="border-color: rgba(217,70,239,0.2); margin: 25px 0;">
+            <h3>Deceased & Surviving Entities:</h3>
+            <ul id="victory-list" class="player-list"></ul>
+            <button class="btn-action" onclick="window.location.reload()" style="background: linear-gradient(135deg, var(--anime-purple), #db2777);">Resummon New Cycle</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let players = [];
+    let currentRevealIndex = 0;
+    let isRoleVisible = false;
+    let isNight = true;
+    let requestedMafiaCount = 1;
+    let isMutedAI = false;
+    let gameRoundCounter = 0; 
+
+    // Night variables
+    let currentNightPlayerIndex = 0;
+    let targetSaved = null;
+    let detectiveScanResult = "";
+    let mafiaVotes = []; 
+    let targetMuted = null;
+
+    // Day tally map
+    let dayTalliedVotes = {};
+
+    const backdrops = {
+        setup: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop',
+        reveal: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop',
+        night: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop',
+        day: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=800&auto=format&fit=crop',
+        victory: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=800&auto=format&fit=crop'
+    };
+
+    // Anime Trope Generator Arrays
+    const animePrefixes = ["Cursed", "Crimson", "Abyssal", "Neon", "Silent", "Scythe-Wielder", "Void", "Hollow", "Fallen", "Vampiric"];
+    const animeTitles = ["Exorcist", "Reaper", "Stalker", "Alchemist", "Android", "Inquisitor", "Shinigami", "Yandere Prototype", "Paladin of Ash", "Sorcerer"];
+    const animeVisuals = [
+        "White hair, eye-patch, missing sanity.",
+        "Neon pink twin-tails, holding an unsealed katana.",
+        "Raven black cloak, eyes hidden behind chaotic bangs.",
+        "Silver-threaded gothic lolita gown with mechanical wings.",
+        "Obsidian armor dripping with faint purple dark matter energy.",
+        "Formal vampire suit, crimson eyes, constant unsettling smirk.",
+        "Cybernetic mask emitting slow pulses of cyan laser grids.",
+        "Bandaged arms, holding a forbidden book chained to their waist."
+    ];
+    const animeQuotes = [
+        "“This world is nothing but an unrendered illusion...”",
+        "“Shall we find out how beautifully your soul can bleed?”",
+        "“The shadows whispered your sentence long before I arrived.”",
+        "“Do not look into my right eye unless you want your memory wiped.”",
+        "“Ahahaha! The ritual demands another delicious sacrifice!”",
+        "“Target authenticated. Commencing terminal erasure protocols.”"
+    ];
+
+    function generateAnimeCharacter() {
+        const prefix = animePrefixes[Math.floor(Math.random() * animePrefixes.length)];
+        const title = animeTitles[Math.floor(Math.random() * animeTitles.length)];
+        const appearance = animeVisuals[Math.floor(Math.random() * animeVisuals.length)];
+        const quote = animeQuotes[Math.floor(Math.random() * animeQuotes.length)];
+        return {
+            meta: `${prefix} ${title}`,
+            appearance: appearance,
+            quote: quote
+        };
+    }
+
+    function changeBanner(scene) {
+        document.getElementById('phase-banner').style.backgroundImage = `url('${backdrops[scene]}')`;
+    }
+
+    function toggleAudioMute() {
+        isMutedAI = !isMutedAI;
+        const btn = document.getElementById('mute-toggle');
+        if(isMutedAI) {
+            btn.innerText = "🔇 AI Voice: MUTED";
+            btn.classList.add('muted');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } else {
+            btn.innerText = "🔊 AI Voice: ON";
+            btn.classList.remove('muted');
+        }
+    }
+
+    function speak(text) {
+        if (isMutedAI) return;
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.0;
+            utterance.pitch = 0.75;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        changeBanner('setup');
+        initAdvancedPhysicsParticles();
+        
+        document.getElementById('player-name').addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                addPlayer();
+            }
+        });
+    });
+
+    function addPlayer() {
+        const input = document.getElementById('player-name');
+        const name = input.value.trim();
+        if (name && !players.some(p => p.name === name)) {
+            players.push({ 
+                name: name, 
+                role: 'Villager', 
+                isAlive: true, 
+                isBoss: false, 
+                isMuted: false, 
+                lastMutedRound: -5,
+                character: generateAnimeCharacter() // Roll dynamic anime details instantly on summoning
+            });
+            input.value = '';
+            renderSetupList();
+        }
+    }
+
+    function removePlayer(index) {
+        players.splice(index, 1);
+        renderSetupList();
+    }
+
+    function renderSetupList() {
+        const list = document.getElementById('setup-list');
+        list.innerHTML = players.map((p, i) => `
+            <li class="player-item">
+                <div>
+                    <span style="font-weight:bold; color:#fff;">${p.name}</span>
+                    <span class="anime-avatar-meta">✦ ${p.character.meta}</span>
+                </div>
+                <button class="btn-delete" onclick="removePlayer(${i})">Banish</button>
+            </li>
+        `).join('');
+    }
+
+    function startGame() {
+        requestedMafiaCount = parseInt(document.getElementById('mafia-count').value) || 1;
+        if (requestedMafiaCount > 3) requestedMafiaCount = 3;
+        if (requestedMafiaCount < 1) requestedMafiaCount = 1;
+
+        let minPlayers = requestedMafiaCount + 3;
+        if (players.length < minPlayers) {
+            alert(`Ritual requires a larger pool! For ${requestedMafiaCount} Phantoms, assign at least ${minPlayers} total summoners.`);
+            return;
+        }
+
+        let roles = [];
+        for(let m=0; m<requestedMafiaCount; m++) roles.push('Mafia');
+        roles.push('Doctor');
+        roles.push('Detective');
+        while (roles.length < players.length) roles.push('Villager');
+        
+        roles.sort(() => Math.random() - 0.5);
+        players.forEach((player, i) => {
+            player.role = roles[i];
+            player.isBoss = false;
+            player.isMuted = false;
+            player.lastMutedRound = -5;
+        });
+
+        let assignedBoss = false;
+        players.forEach(p => {
+            if(p.role === 'Mafia' && !assignedBoss) {
+                p.isBoss = true;
+                assignedBoss = true;
+            }
+        });
+
+        gameRoundCounter = 0;
+        showScreen('reveal-screen');
+        changeBanner('reveal');
+        setupRevealPlayer();
+        speak("The ritual begins. Pass the terminal carefully.");
+    }
+
+    function setupRevealPlayer() {
+        isRoleVisible = false;
+        const p = players[currentRevealIndex];
+        document.getElementById('reveal-player-name').innerText = p.name;
+        document.getElementById('reveal-character-details').innerHTML = `
+            <strong style="color:var(--neon-violet);">[ ${p.character.meta} ]</strong><br>
+            <span>${p.character.appearance}</span><br>
+            <span class="anime-avatar-quote">${p.character.quote}</span>
+        `;
+        document.getElementById('role-display').innerText = '🕵️🔒';
+        document.getElementById('role-display').style.color = '#e2e8f0';
+        document.getElementById('btn-reveal-toggle').innerText = 'Break the Seal';
+        document.getElementById('btn-next-player').style.display = 'none';
+    }
+
+    function toggleRoleDisplay() {
+        const display = document.getElementById('role-display');
+        const toggleBtn = document.getElementById('btn-reveal-toggle');
+        const nextBtn = document.getElementById('btn-next-player');
+        
+        isRoleVisible = !isRoleVisible;
+        
+        if (isRoleVisible) {
+            const p = players[currentRevealIndex];
+            let label = p.role;
+            if(p.role === 'Mafia') {
+                label = p.isBoss && requestedMafiaCount > 1 ? "Phantom Overlord 👑" : "Gothic Phantom 🩸";
+            } else if(p.role === 'Doctor') label = "Soul Healer 🧪";
+            else if(p.role === 'Detective') label = "Occult Seer 🔍";
+            else label = "Cursed Citizen 🌾";
+
+            display.innerText = label;
+            display.style.color = p.role === 'Mafia' ? '#f43f5e' : p.role === 'Doctor' ? '#10b981' : p.role === 'Detective' ? '#a855f7' : '#fbbf24';
+            toggleBtn.innerText = 'Reseal Identity';
+            nextBtn.style.display = 'block';
+            nextBtn.innerText = currentRevealIndex === players.length - 1 ? 'Awaken Realm' : 'Next Summoner';
+        } else {
+            display.innerText = '🕵️🔒';
+            display.style.color = '#e2e8f0';
+            toggleBtn.innerText = 'Break the Seal';
+            nextBtn.style.display = 'none';
+        }
+    }
+
+    function nextPlayerRole() {
+        if (currentRevealIndex < players.length - 1) {
+            currentRevealIndex++;
+            setupRevealPlayer();
+        } else {
+            showScreen('gameplay-screen');
+            startNightPhase();
+        }
+    }
+
+    function startNightPhase() {
+        if (checkWinConditions()) return;
+        gameRoundCounter++; 
+        isNight = true;
+        currentNightPlayerIndex = 0;
+        targetSaved = null;
+        detectiveScanResult = "";
+        mafiaVotes = [];
+        targetMuted = null;
+        
+        document.getElementById('day-voting-ballot-box').style.display = "none";
+        players.forEach(p => p.isMuted = false);
+
+        document.getElementById('btn-phase').style.display = "none";
+        changeBanner('night');
+        speak("Night descends upon the execution grounds.");
+        renderNightPlayerTurn();
+    }
+
+    function renderNightPlayerTurn() {
+        const container = document.getElementById('gameplay-screen');
+        const interactionContainer = document.getElementById('night-interaction-container');
+        const list = document.getElementById('gameplay-list');
+        
+        list.style.display = "none"; 
+        container.className = "screen active phase-night";
+        document.getElementById('phase-title').innerText = `🌃 Night Phase (Cycle ${gameRoundCounter})`;
+
+        while (currentNightPlayerIndex < players.length && !players[currentNightPlayerIndex].isAlive) {
+            currentNightPlayerIndex++;
+        }
+
+        if (currentNightPlayerIndex >= players.length) {
+            interactionContainer.innerHTML = `
+                <div class="action-box" style="border-color: var(--neon-violet);">
+                    <h3>🌌 Incantations Sealed</h3>
+                    <p>All entities have finished their covert tactical movements.</p>
+                    <button class="btn-action" onclick="processNightOutcomes()" style="background: linear-gradient(135deg, var(--goth-crimson), var(--neon-violet));">Rise and Awaken ☀️</button>
+                </div>
+            `;
+            speak("The night rotation is completed.");
+            return;
+        }
+
+        let activePlayer = players[currentNightPlayerIndex];
+        document.getElementById('phase-instruction').innerText = `Hand interface to: ${activePlayer.name}`;
+        
+        interactionContainer.innerHTML = `
+            <div style="background: rgba(3,2,6,0.85); padding: 20px; border-radius:14px; border: 1px solid rgba(217,70,239,0.25);">
+                <span class="anime-avatar-meta" style="margin-bottom:5px;">✦ Archetype: ${activePlayer.character.meta}</span>
+                <h2 style="margin-bottom:15px; font-size: 20px;">Are you ${activePlayer.name}?</h2>
+                <button class="btn-action" onclick="revealNightActionPanel()" style="background: linear-gradient(135deg, var(--anime-purple), var(--goth-crimson));">Access Core Panel</button>
+            </div>
+        `;
+    }
+
+    function revealNightActionPanel() {
+        let activePlayer = players[currentNightPlayerIndex];
+        const interactionContainer = document.getElementById('night-interaction-container');
+
+        if (activePlayer.role === 'Mafia') {
+            let roleHeader = activePlayer.isBoss ? "👑 PHANTOM OVERLORD" : "🩸 GOTHIC PHANTOM";
+            let showMuteOption = false;
+            let livingMafia = players.filter(p => p.role === 'Mafia' && p.isAlive);
+            
+            if (livingMafia.length === 1) showMuteOption = true;
+            else if (livingMafia.length === 2 && !activePlayer.isBoss) showMuteOption = true;
+            else if (livingMafia.length === 3) {
+                let mafiaIndices = livingMafia.map(p => players.indexOf(p));
+                if (players.indexOf(activePlayer) === mafiaIndices) showMuteOption = true;
+            }
+
+            interactionContainer.innerHTML = `
+                <div class="action-box" style="border-color: var(--goth-neon-pink);">
+                    <h3 style="color:var(--goth-neon-pink); margin-bottom:2px;">${roleHeader}</h3>
+                    <span class="anime-avatar-quote" style="margin-bottom:15px; display:block;">${activePlayer.character.quote}</span>
+                    <p>Mark an innocent entity for harvestation:</p>
+                    ${buildNightOptions('mafiaKillTarget', false)}
+                    
+                    ${showMuteOption ? `
+                        <hr style="border-color:rgba(217,70,239,0.2); margin:15px 0;">
+                        <p style="color:#fbbf24;">✨ Silence Curse (Immune if muted last round):</p>
+                        ${buildNightOptions('mafiaMuteTarget', true)}
+                    ` : ''}
+                    
+                    <button class="btn-action" onclick="submitMafiaChoices(${showMuteOption})" style="background: var(--goth-crimson);">Confirm Parameters</button>
+                </div>
+            `;
+        } 
+        else if (activePlayer.role === 'Doctor') {
+            interactionContainer.innerHTML = `
+                <div class="action-box" style="border-color: #10b981;">
+                    <h3 style="color:#10b981; margin-bottom:2px;">🧪 SOUL HEALER</h3>
+                    <span class="anime-avatar-quote" style="margin-bottom:15px; display:block;">${activePlayer.character.quote}</span>
+                    <p>Cast a shield over a vessel tonight:</p>
+                    ${buildNightOptions('doctorTarget', false)}
+                    <button class="btn-action" onclick="submitDoctorTarget()" style="background:#10b981;">Apply Protection Matrix</button>
+                </div>
+            `;
+        } 
+        else if (activePlayer.role === 'Detective') {
+            interactionContainer.innerHTML = `
+                <div class="action-box" style="border-color: var(--neon-violet);">
+                    <h3 style="color:var(--neon-violet); margin-bottom:2px;">🔍 OCCULT SEER</h3>
+                    <span class="anime-avatar-quote" style="margin-bottom:15px; display:block;">${activePlayer.character.quote}</span>
+                    <p>Scan target alignment parameters:</p>
+                    ${buildNightOptions('detectiveTarget', false)}
+                    <button class="btn-action" id="btn-det-scan" onclick="submitDetectiveTarget()" style="background:var(--anime-purple);">Scan Target Aura</button>
+                    <div class="result-alert" id="det-result"></div>
+                </div>
+            `;
+        } 
+        else {
+            interactionContainer.innerHTML = `
+                <div class="action-box" style="border-color: #fbbf24;">
+                    <h3 style="color:#fbbf24; margin-bottom:2px;">🌾 CURSED CITIZEN</h3>
+                    <span class="anime-avatar-quote" style="margin-bottom:15px; display:block;">${activePlayer.character.quote}</span>
+                    <p style="font-size:14px; color:#cbd5e1; margin:15px 0;">Maintain your composure, fake your interactions, and blend in!</p>
+                    <button class="btn-action" onclick="completeGenericTurn()" style="background:#fbbf24; color:#000;">End Idle Turn</button>
+                </div>
+            `;
+        }
+    }
+
+    function buildNightOptions(selectId, checkMuteImmunity) {
+        let options = "";
+        players.forEach((p, i) => {
+            if (p.isAlive) {
+                if (checkMuteImmunity) {
+                    let isImmune = (p.lastMutedRound === (gameRoundCounter - 1));
+                    if (!isImmune) {
+                        options += `<option value="${i}">${p.name} [${p.character.meta}]</option>`;
+                    }
+                } else {
+                    options += `<option value="${i}">${p.name} [${p.character.meta}]</option>`;
+                }
+            }
+        });
+
+        if (options === "") {
+            options = `<option value="-1">-- No Valid Targets Available --</option>`;
+        }
+        return `<select id="${selectId}" style="width:100%; margin-bottom:10px;">${options}</select>`;
+    }
+
+    function submitMafiaChoices(hasMutedOption) {
+        let killIdx = parseInt(document.getElementById('mafiaKillTarget').value);
+        let activePlayer = players[currentNightPlayerIndex];
+        if (killIdx !== -1) mafiaVotes.push({ isBoss: activePlayer.isBoss, targetIndex: killIdx });
+
+        if (hasMutedOption) {
+            let muteIdx = parseInt(document.getElementById('mafiaMuteTarget').value);
+            if (muteIdx !== -1) targetMuted = players[muteIdx];
+        }
+        advanceNightRotation();
+    }
+
+    function submitDoctorTarget() {
+        const idx = parseInt(document.getElementById('doctorTarget').value);
+        if (idx !== -1) targetSaved = players[idx];
+        advanceNightRotation();
+    }
+
+    function submitDetectiveTarget() {
+        const idx = parseInt(document.getElementById('detectiveTarget').value);
+        if (idx === -1) { advanceNightRotation(); return; }
+        
+        const suspect = players[idx];
+        const feedbackDiv = document.getElementById('det-result');
+        
+        if (suspect.role === 'Mafia') {
+            feedbackDiv.innerHTML = `🔮 Aura Analysis: ${suspect.name} is a malicious PHANTOM! 🔴`;
+        } else {
+            feedbackDiv.innerHTML = `🔮 Aura Analysis: ${suspect.name} belongs to the INNOCENT. 🟢`;
+        }
+        
+        document.getElementById('btn-det-scan').style.display = "none";
+        document.getElementById('detectiveTarget').style.display = "none";
+        
+        const actionBox = document.querySelector('.action-box');
+        actionBox.innerHTML += `<button class="btn-action" onclick="advanceNightRotation()" style="background:#4b5563;">Wipe Screen Buffers</button>`;
+    }
+
+    function completeGenericTurn() { advanceNightRotation(); }
+    function advanceNightRotation() { currentNightPlayerIndex++; renderNightPlayerTurn(); }
+
+    function calculateMafiaKillTarget() {
+        if (mafiaVotes.length === 0) return null;
+        if (mafiaVotes.length === 1) return players[mafiaVotes[0].targetIndex];
+
+        let counts = {};
+        let bossTarget = null;
+
+        mafiaVotes.forEach(v => {
+            counts[v.targetIndex] = (counts[v.targetIndex] || 0) + 1;
+            if (v.isBoss) bossTarget = players[v.targetIndex];
+        });
+
+        let highestVoteCount = 0;
+        let majorityTargetIndex = null;
+        
+        for (let idx in counts) {
+            if (counts[idx] > highestVoteCount) {
+                highestVoteCount = counts[idx];
+                majorityTargetIndex = parseInt(idx);
+            }
+        }
+        return highestVoteCount >= 2 ? players[majorityTargetIndex] : bossTarget;
+    }
+
+    function processNightOutcomes() {
+        isNight = false;
+        let finalKillTarget = calculateMafiaKillTarget();
+        let announceStr = "Dawn has broken. ";
+
+        if (targetMuted) {
+            targetMuted.isMuted = true;
+            targetMuted.lastMutedRound = gameRoundCounter; 
+            announceStr += `${targetMuted.name} was caught in a curse of silence and cannot vote today. `;
+        }
+
+        if (finalKillTarget && finalKillTarget !== targetSaved) {
+            finalKillTarget.isAlive = false;
+            announceStr += `Alas, ${finalKillTarget.name} was executed during the twilight.`;
+            alert(`☀️ Dawn Arrives...\n\n☠️ Casuality logged: ${finalKillTarget.name} has been harvested.\n${targetMuted ? `🤫 ${targetMuted.name} is under a silence curse!` : ''}`);
+        } else {
+            announceStr += "Divine intervention was successful or no attacks landed. No one died.";
+            alert(`☀️ Dawn Arrives...\n\n🛡️ A quiet sunrise. No casualties were verified!\n${targetMuted ? `🤫 ${targetMuted.name} is under a silence curse!` : ''}`);
+        }
+
+        if (checkWinConditions()) return;
+        renderGameplay();
+        speak(announceStr);
+    }
+
+    function renderGameplay() {
+        const list = document.getElementById('gameplay-list');
+        const container = document.getElementById('gameplay-screen');
+        
+        if (!isNight) {
+            container.className = "screen active phase-day";
+            changeBanner('day');
+            document.getElementById('phase-title').innerText = `☀️ Judgment Day (Cycle ${gameRoundCounter})`;
+            document.getElementById('phase-instruction').innerText = "Accuse suspected players and cast your vote in the ballot box below.";
+            list.style.display = "block"; 
+
+            dayTalliedVotes = {};
+            players.forEach((p, idx) => { if(p.isAlive) dayTalliedVotes[idx] = 0; });
+
+            list.innerHTML = players.map((p, i) => `
+                <li class="player-item">
+                    <div>
+                        <span class="${p.isAlive ? '' : 'dead'}"><strong>${p.name}</strong></span>
+                        <span class="anime-avatar-meta">✦ ${p.character.meta}</span>
+                        ${p.isAlive && p.isMuted ? `<span class="status-muted">🤫 MUTED</span>` : ''}
+                        ${!p.isAlive ? `<small style="color:var(--goth-neon-pink); margin-left:10px;">(Exiled)</small>` : ''}
+                    </div>
+                    ${!p.isAlive ? `<span class="status-dead">💀 BANISHED</span>` : ''}
+                </li>
+            `).join('');
+
+            renderBallotBoxUI();
+            document.getElementById('btn-phase').style.display = "block";
+        }
+    }
+
+    function renderBallotBoxUI() {
+        const ballotBox = document.getElementById('day-voting-ballot-box');
+        ballotBox.style.display = "block";
+
+        let livingVoters = players.filter(p => p.isAlive && !p.isMuted);
+        let selectionOptions = players
+            .map((p, i) => p.isAlive ? `<option value="${i}">${p.name} [${p.character.meta}]</option>` : '')
+            .join('');
+
+        ballotBox.innerHTML = `
+            <div class="voting-ballot-card">
+                <h3 style="color: var(--neon-violet); margin-bottom: 5px; font-size:16px;">🗳️ Dark Council Polling Ballot</h3>
+                <p style="margin-top:0; margin-bottom:12px; font-size:12px;">Living entities cast votes individually here:</p>
+                
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div>
+                        <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:3px;">Select Voter:</label>
+                        <select id="ballot-voter" style="width:100%;">${livingVoters.map((p) => `<option value="${players.indexOf(p)}">${p.name}</option>`).join('')}</select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:3px;">Cast Suspicion Vote For:</label>
+                        <select id="ballot-target" style="width:100%;">${selectionOptions}</select>
+                    </div>
+                    <button onclick="registerBallotVote()" style="margin-top:5px; background:var(--anime-purple);">Log Vote Slip</button>
+                </div>
+                <div id="ballot-tallies-display" style="margin-top:15px; font-size:13px; color:#cbd5e1;"></div>
+                <button class="btn-action" onclick="concludeDayVotingExecution()" style="background:var(--goth-crimson); margin-top:10px;">Lock Ballot & Banish Suspect</button>
+            </div>
+        `;
+        updateBallotDisplay();
+    }
+
+    function registerBallotVote() {
+        const targetIdx = parseInt(document.getElementById('ballot-target').value);
+        if (targetIdx === -1) return;
+        
+        dayTalliedVotes[targetIdx] = (dayTalliedVotes[targetIdx] || 0) + 1;
+        alert(`Vote logged successfully.`);
+        updateBallotDisplay();
+    }
+
+    function updateBallotDisplay() {
+        const display = document.getElementById('ballot-tallies-display');
+        let text = "<strong>Current Polling Metrics:</strong><br>";
+        for (let idx in dayTalliedVotes) {
+            if(dayTalliedVotes[idx] > 0) {
+                text += `• ${players[idx].name} [${players[idx].character.meta}]: ${dayTalliedVotes[idx]} votes<br>`;
+            }
+        }
+        display.innerHTML = text === "<strong>Current Polling Metrics:</strong><br>" ? "<em>No votes logged yet in the ballot engine for this cycle.</em>" : text;
+    }
+
+    function concludeDayVotingExecution() {
+        let maxVotes = -1;
+        let selectedTargetIdx = null;
+        let tieOccurred = false;
+
+        for (let idx in dayTalliedVotes) {
+            if (dayTalliedVotes[idx] > maxVotes) {
+                maxVotes = dayTalliedVotes[idx];
+                selectedTargetIdx = parseInt(idx);
+                tieOccurred = false;
+            } else if (dayTalliedVotes[idx] === maxVotes && maxVotes > 0) {
+                tieOccurred = true;
+            }
+        }
+
+        if (maxVotes <= 0 || selectedTargetIdx === null) {
+            alert("The council伤abstained. No votes were gathered. No one dies.");
+            startNightPhase();
+            return;
+        }
+
+        if (tieOccurred) {
+            alert("An equal distribution of suspicion caused a split hex! Failed execution. No one dies.");
+            speak("A split tie was detected. Everyone survives.");
+        } else {
+            let executedPlayer = players[selectedTargetIdx];
+            executedPlayer.isAlive = false;
+            alert(`Execution Successful!\n\n${executedPlayer.name} received ${maxVotes} votes and was banished.`);
+            speak(`${executedPlayer.name} was executed by the high council ballot.`);
+        }
+
+        if (checkWinConditions()) return;
+        startNightPhase();
+    }
+
+    function checkWinConditions() {
+        let livingMafia = players.filter(p => p.role === 'Mafia' && p.isAlive).length;
+        let livingInnocents = players.filter(p => p.role !== 'Mafia' && p.isAlive).length;
+
+        if (livingMafia === 0) {
+            triggerFinalVictoryRound("Citizens Purified the Domain! 🎉", "All hidden threats and phantom imposters were erased.");
+            return true;
+        }
+        if (livingMafia >= livingInnocents) {
+            triggerFinalVictoryRound("Phantoms Control the Realm! 🩸", "The underground syndicates out-numbered the innocents.");
+            return true;
+        }
+        return false;
+    }
+
+    function triggerFinalVictoryRound(title, explanation) {
+        showScreen('victory-screen');
+        changeBanner('victory');
+        
+        document.getElementById('victory-title').innerText = title;
+        document.getElementById('victory-title').style.color = title.includes("Purified") ? "#10b981" : "#f43f5e";
+        document.getElementById('victory-desc').innerText = explanation;
+        document.getElementById('victory-icon').innerText = title.includes("Purified") ? "⚔️" : "🩸";
+        
+        const summaryList = document.getElementById('victory-list');
+        summaryList.innerHTML = players.map(p => `
+            <li class="player-item" style="opacity: ${p.isAlive ? '1' : '0.4'}; border-left: 4px solid ${p.role === 'Mafia' ? '#f43f5e' : '#10b981'};">
+                <div>
+                    <strong>${p.name}</strong> <small style="color:var(--neon-violet); margin-left:8px;">[${p.character.meta}]</small>
+                    <span class="anime-avatar-quote">${p.character.quote}</span>
+                </div>
+                <span style="font-size:12px; font-weight:bold;">${p.isAlive ? '🟩 ACTIVE' : '🟥 BANISHED'}</span>
+            </li>
+        `).join('');
+        
+        speak("The chronicle is complete. " + title);
+    }
+
+    function togglePhase() {
+        if (!isNight) startNightPhase();
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // ─── HIGH PERFORMANCE DYNAMIC PHYSICS EMBERS ENGINE ───
+    function initAdvancedPhysicsParticles() {
+        const canvas = document.getElementById("particles-canvas");
+        const ctx = canvas.getContext("2d");
+        
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particleCount = 55;
+        const particlesArray = [];
+
+        class ShardParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height; 
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 20;
+                this.size = Math.random() * 4 + 1.5;
+                this.speedX = Math.random() * 1.2 - 0.6;
+                this.speedY = Math.random() * -1.5 - 0.5; 
+                this.spin = Math.random() * 0.2;
+                this.angle = Math.random() * Math.PI * 2;
+                this.color = Math.random() > 0.45 ? 'rgba(217, 70, 239, 0.35)' : 'rgba(244, 63, 94, 0.25)';
+            }
+            update() {
+                this.x += this.speedX + Math.sin(this.angle) * 0.2;
+                this.y += this.speedY;
+                this.angle += this.spin;
+                if (this.y < -10 || this.x < -10 || this.x > width + 10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.size * 2;
+                ctx.shadowColor = this.color;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size);
+                ctx.lineTo(this.size, 0);
+                ctx.lineTo(0, this.size);
+                ctx.lineTo(-this.size, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particlesArray.push(new ShardParticle());
+        }
+
+        function renderLoop() {
+            ctx.clearRect(0, 0, width, height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+    }
+</script>
+</body>
+</html>
